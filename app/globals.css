@@ -1,0 +1,97 @@
+/* Shared styles. Every colour comes from a --color-* variable set per brand on <html>;
+   the text/background pairs used here are listed in TEXT_PAIRS (lib/brand.ts) and contrast-checked. */
+*, ::before, ::after { box-sizing: border-box; }
+
+html {
+  font-family: var(--font);
+  background: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+a { color: var(--color-accent); }
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.skip-link:focus { top: 1rem; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 5vw, 3rem);
+  background: var(--color-surface);
+}
+
+.site-header a { color: var(--color-text); text-underline-offset: 0.35em; }
+.site-header a[aria-current='page'] { text-decoration-thickness: 3px; }
+.site-header ul { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wordmark svg { color: var(--color-accent); }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 5vw, 3rem);
+}
+
+h1 { margin: 0 0 1rem; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.1; }
+.lead { max-width: 40rem; color: var(--color-muted); font-size: 1.125rem; }
+
+.button {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card { padding: 1.25rem; border-radius: var(--radius); background: var(--color-surface); }
+.card h2 { margin: 0 0 0.5rem; font-size: 1.125rem; }
+.card p { margin: 0; color: var(--color-muted); }
+
+.site-footer { padding: 1.5rem clamp(1rem, 5vw, 3rem); color: var(--color-muted); font-size: 0.875rem; }
